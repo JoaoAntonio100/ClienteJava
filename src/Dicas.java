@@ -1,4 +1,3 @@
-
 public class Dicas {
     private int dicasUtilizadas = 0;
     public boolean solicitarDica() {

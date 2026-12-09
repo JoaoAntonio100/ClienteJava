@@ -7,8 +7,8 @@ import java.util.Scanner;
 
 public class Cliente {
 
-    private static final String IP_SERVIDOR = "127.0.0.1";
-    private static final int PORTA = 12345;
+    private static final String IP_SERVIDOR = "172.25.112.1";
+    private static final int PORTA = 5555;
 
  public static void main(String[] args) {
 
@@ -30,8 +30,6 @@ public class Cliente {
           BufferedReader entrada = new BufferedReader(
             new InputStreamReader(socket.getInputStream())
             );
-
-        
              PrintWriter saida = new PrintWriter(
                 socket.getOutputStream(), true
             );

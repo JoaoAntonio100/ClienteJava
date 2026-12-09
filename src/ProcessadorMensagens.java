@@ -1,4 +1,3 @@
-
 public class ProcessadorMensagens {
 
     public static void processar(String mensagem, ControleJogo controle) {
@@ -42,8 +41,6 @@ public class ProcessadorMensagens {
                 break;
 
          case "NOVA_RODADA":
-                controle.novaRodada();
-
                 if (partes.length > 1) {
                     System.out.println("\nIniciando rodada " + partes[1]);
                 }

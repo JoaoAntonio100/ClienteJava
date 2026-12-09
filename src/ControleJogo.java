@@ -1,44 +1,28 @@
+import java.util.Locale;
 
 public class ControleJogo {
-
-    private Dicas dicas = new Dicas();
 
     public String processarComando(String comando) {
 
         comando = comando.trim();
-
-        // Solicitar uma dica
         if (comando.equalsIgnoreCase("DICA")) {
-
-            if (dicas.solicitarDica()) {
-                return "DICA";
-            }
-
-            return null;
+            return "DICA";
         }
-
-        // Encerrar o jogo
         if (comando.equalsIgnoreCase("SAIR")) {
             return "SAIR";
         }
-
-        // Verificar se foi digitada uma letra
         if (comando.length() == 1 &&
             Character.isLetter(comando.charAt(0))) {
-
-            return comando.toUpperCase();
-
+            return "LETRA;" + comando.toUpperCase(Locale.ROOT);
+        }
+        if (comando.matches("\\p{L}+")) {
+            return "PALAVRA;" + comando.toUpperCase(Locale.ROOT);
         }
 
         System.out.println("Comando invalido!");
-        System.out.println("Digite uma letra ou DICA.");
+        System.out.println("Digite uma letra, uma palavra, DICA ou SAIR.");
 
         return null;
     }
 
-    public void novaRodada() {
-
-        dicas.reiniciar();
-
-    }
 }
